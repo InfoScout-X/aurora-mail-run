@@ -26,3 +26,20 @@ export function createAudio() {
   }
   return { ensure, engine, chime, toggle() { muted = !muted; return muted; } };
 }
+
+// Sound design notes
+// ------------------
+// Everything is synthesized with WebAudio oscillators; there are no audio
+// assets to load, which keeps the entry self-contained and instant to start.
+// The engine hum is a sawtooth whose frequency tracks throttle, so the
+// player hears speed changes before the HUD numbers register. A lowpass
+// filter keeps the saw from turning harsh at full power, and the gain is
+// deliberately modest: this is a calm mail run, not a dogfight.
+// The chime is a short two-note figure (E5 into A5) used for ring passes,
+// mail drops, and the landing flare. Reusing one motif for every success
+// teaches the player a single "that counted" signal instead of three.
+// Failure stays silent on purpose. A crash buzz would punish experimentation
+// in a game whose whole loop is "try the approach again, a little slower".
+// Mute is a hard gain cut rather than suspending the context, because
+// resuming a suspended context can click on some browsers and the toggle
+// should feel instant and clean.

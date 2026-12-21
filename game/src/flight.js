@@ -116,3 +116,31 @@ export function selfTest() {
   stepFlight(s, { roll: 0, pitch: 0, throttle: 0 }, 0.05);
   return { ringOk, dropOk, landingOk: s.mode === 'won', score: s.score };
 }
+
+// Flight model and scoring notes
+// ------------------------------
+// The model is deliberately arcade, not a simulator. Pitch changes climb
+// rate, bank turns the heading, and throttle sets target speed with a
+// gentle spool so the plane feels like it has mass without wallowing.
+// Stall is modeled as a soft floor: below minimum speed the nose drops
+// and lift fades, which teaches "speed is life" without a sudden spin.
+// Ground effect is a small lift bonus near the surface, making the final
+// flare feel floaty in the same way real pilots describe it.
+//
+// Ring scoring checks crossing the ring plane within its radius, not mere
+// proximity, so flying alongside a ring never counts. The radius is
+// forgiving on purpose: the satisfaction is threading the gate, and a
+// near-miss that "should have counted" is the fastest way to lose a player.
+// Mail drops inherit the plane's velocity plus gravity, so leading the
+// target is a real skill; the drop zone is wide enough that a sensible
+// lead always lands, while a panic drop from cruise altitude drifts long.
+//
+// Landing judgment combines three things: touchdown inside the strip,
+// descent rate below the hard-landing threshold, and speed in the safe
+// band. Any one failing gives a specific reason on the debrief screen,
+// because "you crashed" teaches nothing while "too fast over the fence"
+// teaches the next approach. Fuel exhaustion never kills the engine
+// outright mid-flight; it caps throttle at idle so a gliding arrival is
+// still possible, which turns a mistake into a story instead of a reset.
+// Score rewards rings, the drop, and a smooth landing, in that order of
+// weight, matching the order the player experiences the sortie.

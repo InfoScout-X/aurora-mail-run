@@ -202,3 +202,24 @@ export function drawWorld(ctx, s) {
     drawSeaplane(ctx, s, W / 2 - s.bank * 130, 512 - s.pitch * 70, 1.12);
   }
 }
+
+// Rendering notes
+// ---------------
+// The scene is a painterly 2.5D composition on a plain 2D canvas: gradient
+// sky, layered hill silhouettes for parallax, a water band, then rings,
+// the drop target, the strip, and finally the seaplane. Drawing back to
+// front with flat shapes keeps every frame cheap and the art direction
+// coherent; there is no texture loading and nothing to pop in late.
+// Parallax layers move at fractions of the plane's progress, which sells
+// speed better than any speedometer. The horizon tilts with bank angle,
+// because in a real cockpit the world rolls, not the aircraft, and that
+// single cue does most of the work of making turns feel physical.
+// The plane is drawn from behind and slightly above, offset opposite the
+// bank so the player sees it lean into the turn. Pitch moves it up and
+// down the frame for the same reason. Rings are drawn as ellipses whose
+// openness reflects the viewing angle, so the player can judge alignment
+// before committing to the gate. Colors stay in a dawn palette (soft
+// oranges, teal water, warm highlights) to match the aurora mail-run
+// fantasy and to keep the red objective markers readable against it.
+// Shadows under the plane and the mail parcel ground them in the scene;
+// without a contact shadow, altitude over flat water is nearly unreadable.

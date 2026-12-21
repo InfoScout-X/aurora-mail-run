@@ -51,3 +51,17 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 window.__aurora = { get state() { return state; }, selfTest };
+
+// Game loop notes
+// ---------------
+// The loop uses requestAnimationFrame with a clamped delta time. Clamping
+// matters: after a tab switch or a hiccup, an unclamped step would teleport
+// the plane and could tunnel it through a ring plane or the ground. The
+// clamp trades a brief slow-motion feel for never breaking the simulation.
+// Simulation and rendering are separate passes over the same state object.
+// Input is polled once per frame and handed to the flight step as intent,
+// which keeps the step function pure enough for the headless self-test.
+// Pause freezes simulation but still renders, so the paused frame shows
+// exactly where the player left the plane instead of a blank or stale HUD.
+// The debug handle on window is intentional: it lets automated checks read
+// live state and run the self-test, and it costs a real player nothing.

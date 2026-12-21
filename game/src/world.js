@@ -33,3 +33,19 @@ export function groundHeightAt(world, dist, x) {
   }
   return h;
 }
+
+// World generation notes
+// ----------------------
+// Terrain height is a sum of a few sine waves rather than noise textures:
+// it is deterministic, cheap, and smooth, so the ground never has a spike
+// that feels unfair to clip. Wavelengths are long compared with the plane,
+// giving rolling hills the player can read at a glance and plan around.
+// The airstrip area is flattened toward zero height with a smooth blend,
+// because a landing strip on a slope would make the touchdown judgment
+// feel arbitrary. The blend radius is wide so the approach path does not
+// cross a visible cliff where the flattening starts.
+// Water sits at a fixed level below the strip, and the seaplane fantasy
+// justifies it: this is a coastal mail route, so bays and headlands are
+// the scenery. Height queries are pure functions of position, which keeps
+// collision, rendering, and the self-test in perfect agreement about where
+// the ground is. There is no stored heightmap to drift out of sync.

@@ -134,3 +134,19 @@ export function drawOverlay(ctx, s) {
     ctx.fillText(s.mode === 'paused' ? 'P resume · ENTER restart sortie' : 'ENTER fly again · 1/2/3 change mission', HW / 2, 424);
   }
 }
+
+// HUD design notes
+// ----------------
+// The HUD answers three questions at a glance: how fast, how high, and
+// what is next. Speed and altitude sit where a pilot expects them, the
+// objective line names the current task in plain words ("thread the ring",
+// "drop the mail", "land on the strip"), and the fuel gauge changes color
+// before it becomes an emergency so the warning is never a surprise.
+// Gauges are drawn as simple bars with numeric readouts. Bars give trend,
+// numbers give precision, and a landing judgment that depends on speed
+// needs both. Text uses a clean sans with a soft shadow instead of boxed
+// panels, keeping the sky visible; this is a sightseeing game as much as
+// a scoring one. The debrief screen lists each scoring element with its
+// points, because a single total hides what to improve on the next sortie.
+// Restart and mission keys are printed on the debrief itself, so the
+// player never has to remember a menu they saw once at the start.

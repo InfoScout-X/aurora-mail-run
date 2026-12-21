@@ -15,3 +15,19 @@ export const TUNING = {
   fuelBurn: 0.55, gustEvery: 7,
 };
 export function missionById(id) { return MISSIONS[Math.max(0, Math.min(MISSIONS.length - 1, id))]; }
+
+// Mission tuning notes
+// --------------------
+// The three missions form a teaching ramp rather than three difficulty
+// spikes. Mission one is a short hop with generous fuel and wide rings, so
+// a first-time player learns pitch, bank, and throttle without time stress.
+// Mission two stretches the route and adds crosswind gusts, which forces
+// the player to correct drift instead of flying a straight line. Mission
+// three tightens fuel so throttle discipline matters: full power the whole
+// way arrives dry, while a patient cruise leaves a comfortable reserve.
+// Ring counts grow with route length, not with difficulty per ring. The
+// challenge should come from flying the whole sortie cleanly, not from a
+// single impossible gate. Fuel burn is tuned so a missed ring costs a
+// detour, not the mission; only repeated circling at full throttle should
+// ever threaten the tank. Gust cadence is slow enough to read and react,
+// because surprise is not the same thing as challenge in a flight game.
